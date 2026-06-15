@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/home/Hero";
 import { MarqueeTicker } from "@/components/home/MarqueeTicker";
 import { About } from "@/components/home/About";
+import { FreeVideos } from "@/components/home/FreeVideos";
 import { LearningPath } from "@/components/home/LearningPath";
 import { TextMarquee } from "@/components/home/TextMarquee";
 import { Mentors } from "@/components/home/Mentors";
@@ -23,6 +24,7 @@ export default function Home() {
         <About />
         <Services />
         <Courses />
+        <FreeVideos />
         <LearningPath />
         <TextMarquee />
         <Features />

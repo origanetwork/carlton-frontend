@@ -85,7 +85,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       {/* Main Content */}
       <main className="flex-1 ml-64 min-h-screen p-8 lg:p-12 relative overflow-hidden">
         {/* Subtle background glow */}
-        <div className="absolute top-0 right-0 h-[500px] w-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none -z-10" />
+        <div className="absolute top-0 right-0 h-125 w-125 bg-primary/5 rounded-full blur-[120px] pointer-events-none -z-10" />
         
         {children}
       </main>
