@@ -62,7 +62,7 @@ export function MarqueeTicker() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="flex w-full flex-col justify-between gap-4 font-display text-6xl font-bold tracking-tight sm:text-7xl md:flex-row md:gap-0 lg:text-[6rem] xl:text-[8.5rem]"
+          className="flex w-full flex-row overflow-x-auto pb-4 scrollbar-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden justify-between gap-8 font-display text-6xl font-bold tracking-tight sm:text-7xl md:overflow-visible md:pb-0 md:gap-0 lg:text-[6rem] xl:text-[8.5rem]"
         >
           <motion.span 
             variants={{

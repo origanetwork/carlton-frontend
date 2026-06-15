@@ -7,13 +7,13 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 export function CTA() {
   return (
     <section id="cta" className="relative py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 40, rotateX: 10 }}
           whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as const }}
-          className="glass-strong relative overflow-hidden rounded-3xl border border-primary/30 p-10 text-center sm:p-16"
+          className="glass-strong relative overflow-hidden rounded-3xl border border-primary/30 p-8 sm:p-10 md:p-16 text-center"
           style={{ transformPerspective: 1000 }}
         >
           <div className="glow-orb absolute -left-20 -top-20 h-60 w-60 rounded-full bg-primary/25 animate-pulse-glow" />
@@ -31,7 +31,7 @@ export function CTA() {
               14-day money-back guarantee
             </motion.span>
 
-            <h2 className="mt-6 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            <h2 className="mt-6 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl lg:text-5xl">
               Start Your Forex Mastery{" "}
               <span className="text-gradient-brand">Today</span>
             </h2>

@@ -18,7 +18,7 @@ export function Stats() {
               transition={{ duration: 0.5, delay: i * 0.1 }}
               className="text-center"
             >
-              <p className="font-display text-3xl font-bold text-gradient-accent sm:text-4xl lg:text-5xl">
+              <p className="font-display text-2xl font-bold text-gradient-accent sm:text-4xl lg:text-5xl">
                 <AnimatedCounter
                   value={stat.value}
                   suffix={stat.suffix}

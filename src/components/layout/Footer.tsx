@@ -65,7 +65,7 @@ export function Footer() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="lg:col-span-2 flex flex-col gap-6"
+            className="lg:col-span-2 flex flex-col gap-6 items-center text-center lg:items-start lg:text-left"
           >
             <a href="#" className="flex items-center gap-3 group">
               <div className="relative h-10 w-28 sm:w-32 shrink-0 transition-transform duration-300 group-hover:scale-105 bg-white rounded-xl p-2 shadow-sm">
@@ -109,7 +109,7 @@ export function Footer() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: gi * 0.1 }}
-                className="flex flex-col gap-4"
+                className="flex flex-col gap-4 items-center text-center lg:items-start lg:text-left"
               >
                 <h4 className="font-display text-base font-semibold uppercase tracking-wider text-white">
                   {group.title}
@@ -140,7 +140,7 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="flex flex-col gap-4"
+            className="flex flex-col gap-4 items-center text-center lg:items-start lg:text-left"
           >
             <h4 className="font-display text-base font-semibold uppercase tracking-wider text-white">
               Newsletter
@@ -148,7 +148,7 @@ export function Footer() {
             <p className="text-sm leading-relaxed text-muted">
               Subscribe to receive weekly institutional market insights.
             </p>
-            <form onSubmit={handleSubscribe} className="relative mt-2">
+            <form onSubmit={handleSubscribe} className="relative mt-2 w-full max-w-sm">
               <input
                 type="email"
                 required

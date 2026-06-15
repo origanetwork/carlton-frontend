@@ -40,15 +40,15 @@ function FeatureCard({
       }}
       onMouseLeave={() => { x.set(0); y.set(0); }}
       style={{ rotateX, rotateY, transformPerspective: 900 }}
-      className="group relative overflow-hidden rounded-2xl border border-primary/20 bg-surface-elevated/50 p-8 backdrop-blur-md transition-colors hover:border-primary/40"
+      className="group relative overflow-hidden rounded-2xl border border-primary/20 bg-surface-elevated/50 p-6 sm:p-8 backdrop-blur-md transition-colors hover:border-primary/40"
     >
       <div className="absolute inset-0 bg-linear-to-b from-primary/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
       
-      <div className="relative z-10">
+      <div className="relative z-10 flex flex-col items-center text-center sm:items-start sm:text-left">
         <motion.div
           whileHover={{ rotateY: 180 }}
           transition={{ duration: 0.6 }}
-          className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-primary/15 text-accent ring-1 ring-primary/30"
+          className="mb-6 flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-accent ring-1 ring-primary/30"
           style={{ transformStyle: "preserve-3d" }}
         >
           <feature.icon className="h-7 w-7" />
@@ -69,7 +69,7 @@ export function Features() {
     <section id="features" className="section-glass relative py-24 lg:py-32">
       <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/40 to-transparent" />
 
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Why Carlton"
           title="Everything You Need to Trade Like a Pro"

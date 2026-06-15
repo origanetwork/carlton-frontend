@@ -15,6 +15,7 @@ export function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="text-center lg:text-left"
           >
             <h2 className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-5xl leading-tight">
               Your Trusted Partner in{" "}
@@ -28,7 +29,7 @@ export function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-            className="flex flex-col items-start lg:pl-10 lg:border-l lg:border-primary/20"
+            className="flex flex-col items-center text-center lg:items-start lg:text-left lg:pl-10 lg:border-l lg:border-primary/20"
           >
             <p className="text-lg leading-relaxed text-muted sm:text-xl">
               At CarltonEDU, we provide expert training in forex trading, market

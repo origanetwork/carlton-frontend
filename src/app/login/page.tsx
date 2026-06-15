@@ -59,8 +59,8 @@ export default function LoginPage() {
       </div>
 
       {/* Right side - Form */}
-      <div className="flex w-full lg:w-1/2 flex-col justify-center lg:justify-start lg:pt-32 px-6 py-12 sm:px-12 lg:px-24 relative">
-        <div className="mx-auto w-full max-w-sm">
+      <div className="flex w-full lg:w-1/2 flex-col justify-center lg:justify-start lg:pt-32 px-6 py-12 sm:px-12 lg:px-24 relative items-center text-center lg:items-start lg:text-left">
+        <div className="mx-auto w-full max-w-sm flex flex-col items-center lg:items-stretch lg:text-left text-center">
           {/* Logo */}
           <Link href="/" className="inline-block mb-12">
             <div className="relative h-12 w-32 bg-white rounded-xl p-2 shadow-sm transition-transform hover:scale-105">
@@ -80,7 +80,7 @@ export default function LoginPage() {
             Enter your User ID or Email ID to continue.
           </p>
 
-          <form className="mt-10 space-y-6" onSubmit={handleLogin}>
+          <form className="mt-10 space-y-6 w-full text-left" onSubmit={handleLogin}>
             <div>
               <label htmlFor="identifier" className="block text-sm font-medium text-foreground">
                 User ID or Email ID

@@ -51,7 +51,7 @@ export function Hero() {
           Carlton Trading Academy
         </motion.p>
 
-        <h1 className="mt-6 max-w-4xl font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
+        <h1 className="mt-6 max-w-4xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl md:text-7xl lg:text-8xl">
           <motion.span
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
@@ -141,7 +141,7 @@ strategies to help you trade with confidence and consistency.
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.05 }}
-          className="mt-16 grid w-full max-w-6xl grid-cols-2 gap-8 border-t border-primary/15 pt-12 md:grid-cols-4"
+          className="mt-16 grid w-full max-w-6xl grid-cols-2 gap-4 sm:gap-8 border-t border-primary/15 pt-12 md:grid-cols-4"
         >
           {STATS.map((stat) => (
             <div key={stat.label} className="text-center">

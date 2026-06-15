@@ -70,15 +70,15 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-black/95 backdrop-blur-2xl md:hidden"
+            className="fixed inset-0 z-100 flex flex-col items-center justify-center gap-8 bg-black/95 backdrop-blur-2xl md:hidden"
           >
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="absolute right-6 top-6 flex h-10 w-10 items-center justify-center rounded-full border border-primary/30"
+              className="absolute right-6 top-6 flex h-12 w-12 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-white transition-colors hover:bg-primary/20"
               aria-label="Close"
             >
-              <HiX className="h-5 w-5" />
+              <HiX className="h-6 w-6" />
             </button>
             {NAV_LINKS.map((link, i) => (
               <motion.a

@@ -25,7 +25,7 @@ export function Courses() {
     <section id="courses" className="relative py-24">
       <div className="glow-orb absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 animate-pulse-glow" />
 
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Curriculum"
           title="Master Forex Trading"
@@ -37,7 +37,7 @@ export function Courses() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-16 mx-auto max-w-7xl rounded-3xl border border-primary/20 bg-surface-elevated/50 p-8 lg:p-10 backdrop-blur-md relative overflow-hidden group"
+          className="mt-16 mx-auto max-w-7xl rounded-3xl border border-primary/20 bg-surface-elevated/50 p-6 sm:p-8 lg:p-10 backdrop-blur-md relative overflow-hidden group"
         >
           {/* Glass reflections */}
           <div className="absolute inset-0 bg-linear-to-b from-primary/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
@@ -49,8 +49,8 @@ export function Courses() {
                 Premium Program
               </span>
               <h3 className="mt-6 font-display text-3xl font-bold text-foreground xl:text-4xl">
-                The Complete <br />
-                <span className="text-gradient-brand">Forex Trading</span> <br />
+                The Complete <br className="hidden sm:block" />
+                <span className="text-gradient-brand">Forex Trading</span> <br className="hidden sm:block" />
                 Masterclass
               </h3>
               <p className="mt-4 text-muted leading-relaxed text-sm xl:text-base">
@@ -62,7 +62,7 @@ export function Courses() {
                   Enroll Now
                   <HiArrowRight className="ml-2 h-5 w-5" />
                 </MagneticButton>
-                <MagneticButton href="/course-details" variant="secondary" className="w-full justify-center px-8 py-3.5 font-bold tracking-wide sm:w-auto">
+                <MagneticButton href="/forex-trading" variant="secondary" className="w-full justify-center px-8 py-3.5 font-bold tracking-wide sm:w-auto">
                   View Details
                 </MagneticButton>
               </div>

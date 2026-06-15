@@ -25,7 +25,7 @@ export function Services() {
     <section id="services" className="section-glass relative py-24">
       <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/40 to-transparent" />
 
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-8 lg:items-center">
           {/* Left Side */}
           <motion.div
@@ -33,12 +33,13 @@ export function Services() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col items-center text-center lg:items-start lg:text-left"
           >
-            <h2 className="font-display text-4xl font-bold leading-tight text-foreground sm:text-5xl lg:text-6xl">
-              Master the Markets <br />
+            <h2 className="font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl md:text-5xl lg:text-6xl">
+              Master the Markets <br className="hidden sm:block" />
               <span className="text-gradient-brand">with Our Expertise</span>
             </h2>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
+            <p className="mt-6 max-w-lg mx-auto lg:mx-0 text-lg leading-relaxed text-muted">
               Gain expert insights in forex trading, risk management, and profitable strategies.
             </p>
             <div className="mt-10">

@@ -8,7 +8,7 @@ import { TbChartCandle, TbTrendingUp, TbWorld } from "react-icons/tb";
 
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Courses", href: "#courses" },
+  { label: "Courses", href: "/courses" },
   { label: "About", href: "#about" },
   { label: "Mentors", href: "#mentors" },
   { label: "Blog", href: "#blog" },

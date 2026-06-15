@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GlowCard } from "@/components/ui/GlowCard";
 
@@ -52,9 +52,19 @@ function MentorCard({
   i: number;
 }) {
   const [isHovered, setIsHovered] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "end start"],
+  });
+
+  // Scroll-linked model avatar movement (parallax effect)
+  const y = useTransform(scrollYProgress, [0, 1], [15, -15]);
 
   return (
     <div
+      ref={cardRef}
       className="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] max-w-sm h-110 group select-none"
       style={{ perspective: "1000px" }}
       onMouseEnter={() => setIsHovered(true)}
@@ -72,7 +82,7 @@ function MentorCard({
           style={{ backfaceVisibility: "hidden" }}
         >
           <GlowCard
-            className="w-full h-full flex flex-col items-center text-center p-8 justify-between"
+            className="w-full h-full flex flex-col items-center text-center p-6 sm:p-8 justify-between"
             glowColor="accent"
             delay={i * 0.1}
           >
@@ -84,13 +94,18 @@ function MentorCard({
                 
                 {/* Taller Image Container (bottom rounded, top open) */}
                 <div className="relative h-28 w-24 overflow-hidden rounded-b-full bg-transparent">
-                  <Image
-                    src={mentor.image}
-                    alt={mentor.name}
-                    fill
-                    priority
-                    className="object-cover object-top transition-all duration-500 group-hover:scale-115 group-hover:-translate-y-2"
-                  />
+                  <motion.div 
+                    style={{ y }}
+                    className="absolute -inset-y-4 inset-x-0 transition-transform duration-500 group-hover:scale-115"
+                  >
+                    <Image
+                      src={mentor.image}
+                      alt={mentor.name}
+                      fill
+                      priority
+                      className="object-cover object-top lg:group-hover:-translate-y-2"
+                    />
+                  </motion.div>
                 </div>
               </div>
 
@@ -145,7 +160,7 @@ function MentorCard({
               <div className="absolute inset-0 bg-linear-to-t from-black via-black/45 to-transparent" />
               
               {/* Backside content overlay */}
-              <div className="absolute bottom-0 inset-x-0 p-8 text-center flex flex-col items-center">
+              <div className="absolute bottom-0 inset-x-0 p-6 sm:p-8 text-center flex flex-col items-center">
                 <span className="inline-block rounded-full border border-accent/40 bg-accent/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-accent mb-3">
                   Elite Faculty
                 </span>
@@ -175,7 +190,7 @@ export function Mentors() {
       <div className="glow-orb absolute -left-32 top-1/3 h-80 w-80 rounded-full bg-primary/10 blur-[100px] animate-pulse-glow" />
       <div className="glow-orb absolute -right-32 bottom-1/3 h-80 w-80 rounded-full bg-accent/5 blur-[100px] animate-pulse-glow" style={{ animationDelay: "-3s" }} />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Faculty"
           title="Meet Our Expert Mentors"
