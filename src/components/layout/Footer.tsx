@@ -26,16 +26,16 @@ const FOOTER_LINKS = [
   { 
     title: "Resources", 
     links: [
-      { label: "Mentors", href: "#mentors" },
-      { label: "Reviews", href: "#reviews" },
-      { label: "Blog", href: "#blog" }
+      { label: "Mentors", href: "/#mentors" },
+      { label: "Reviews", href: "/#reviews" },
+      { label: "Blog", href: "/blog" }
     ] 
   },
   { 
     title: "Company", 
     links: [
-      { label: "About", href: "#about" },
-      { label: "Contact", href: "#contact" },
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/contact" },
       { label: "Privacy Policy", href: "#" }
     ] 
   },

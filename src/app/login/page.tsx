@@ -24,7 +24,7 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen lg:h-screen lg:overflow-hidden bg-background">
       {/* Left side - Illustration */}
-      <div className="hidden lg:flex lg:w-1/2 relative bg-surface-elevated overflow-hidden flex-col items-center justify-center lg:justify-start lg:pt-12 p-12">
+      <div className="hidden lg:flex lg:w-1/2 relative bg-surface-elevated overflow-hidden flex-col items-center justify-center p-12 lg:p-24">
         <div className="absolute top-6 left-6 sm:top-8 sm:left-12 z-10">
           <Link href="/" className="flex items-center text-sm font-medium text-muted hover:text-accent transition-colors">
             <HiArrowLeft className="mr-2 h-4 w-4" />
@@ -37,7 +37,7 @@ export default function LoginPage() {
         {/* Glow effect */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/20 rounded-full blur-[100px] pointer-events-none" />
 
-        <div className="relative z-10 w-full max-w-lg aspect-square">
+        <div className="relative z-10 w-full max-w-lg lg:max-w-100 aspect-square">
           <Image
             src="/assets/login-right.png"
             alt="Trading Illustration"
@@ -59,7 +59,7 @@ export default function LoginPage() {
       </div>
 
       {/* Right side - Form */}
-      <div className="flex w-full lg:w-1/2 flex-col justify-center lg:justify-start lg:pt-32 px-6 py-12 sm:px-12 lg:px-24 relative items-center text-center lg:items-start lg:text-left">
+      <div className="flex w-full lg:w-1/2 flex-col justify-center px-6 py-12 sm:px-12 lg:px-24 relative items-center text-center lg:items-start lg:text-left">
         <div className="mx-auto w-full max-w-sm flex flex-col items-center lg:items-stretch lg:text-left text-center">
           {/* Logo */}
           <Link href="/" className="inline-block mb-12">

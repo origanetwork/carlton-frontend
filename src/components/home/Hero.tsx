@@ -12,7 +12,7 @@ export function Hero() {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
 
   return (
-    <section className="relative flex min-h-screen flex-col">
+    <section className="relative flex min-h-[115vh] lg:min-h-screen flex-col">
       {/* Background Image */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <motion.div
@@ -41,7 +41,7 @@ export function Hero() {
       </div>
 
       {/* Centered cinematic block */}
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 pt-32 pb-12 text-center lg:pt-36">
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 pt-36 pb-24 text-center lg:pt-36 lg:pb-12">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
