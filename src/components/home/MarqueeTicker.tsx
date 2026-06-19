@@ -57,13 +57,14 @@ export function MarqueeTicker() {
           ))}
         </div>
       </div>
-      <div className="w-full overflow-hidden px-6 py-16 sm:py-24 md:px-12 lg:px-20">
-        <motion.h2 
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="flex w-full flex-row overflow-x-auto pb-4 scrollbar-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden justify-between gap-8 font-display text-6xl font-bold tracking-tight sm:text-7xl md:overflow-visible md:pb-0 md:gap-0 lg:text-[6rem] xl:text-[8.5rem]"
-        >
+      <div className="w-full overflow-hidden py-16 sm:py-24">
+        <div className="w-full overflow-x-auto scrollbar-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden px-6 md:px-12 lg:px-20">
+          <motion.h2 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            className="flex w-max md:w-full flex-row pb-4 justify-between gap-12 font-display text-6xl font-bold tracking-tight sm:text-7xl md:overflow-visible md:pb-0 md:gap-0 lg:text-[6rem] xl:text-[8.5rem]"
+          >
           <motion.span 
             variants={{
               hidden: { opacity: 0, x: -80 },
@@ -98,6 +99,7 @@ export function MarqueeTicker() {
             Master.
           </motion.span>
         </motion.h2>
+        </div>
       </div>
     </>
   );

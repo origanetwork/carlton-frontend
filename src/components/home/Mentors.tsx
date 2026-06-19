@@ -91,10 +91,10 @@ function MentorCard({
               <div className="relative h-32 w-28 flex items-end justify-center">
                 {/* Background Circle */}
                 <div className="absolute bottom-0 h-24 w-24 rounded-full bg-linear-to-b from-primary/20 to-accent/5 border-2 border-primary/30 group-hover:border-accent/80 transition-all duration-300 group-hover:shadow-[0_0_25px_rgba(60,184,196,0.3)]" />
-                
+
                 {/* Taller Image Container (bottom rounded, top open) */}
                 <div className="relative h-28 w-24 overflow-hidden rounded-b-full bg-transparent">
-                  <motion.div 
+                  <motion.div
                     style={{ y }}
                     className="absolute -inset-y-4 inset-x-0 transition-transform duration-500 group-hover:scale-115"
                   >
@@ -158,7 +158,7 @@ function MentorCard({
               />
               {/* Cinematic bottom gradient overlay to keep text readable */}
               <div className="absolute inset-0 bg-linear-to-t from-black via-black/45 to-transparent" />
-              
+
               {/* Backside content overlay */}
               <div className="absolute bottom-0 inset-x-0 p-6 sm:p-8 text-center flex flex-col items-center">
                 <span className="inline-block rounded-full border border-accent/40 bg-accent/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-accent mb-3">

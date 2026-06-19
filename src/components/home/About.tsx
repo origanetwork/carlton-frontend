@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { HiArrowRight } from "react-icons/hi";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
@@ -37,10 +38,12 @@ export function About() {
               strategies with confidence.
             </p>
             <div className="mt-8">
-              <MagneticButton variant="primary" className="px-8 py-3.5 text-sm uppercase tracking-widest font-bold">
-                ABOUT CARTLONEDU
-                <HiArrowRight className="h-4 w-4 ml-2" />
-              </MagneticButton>
+              <Link href="/about" className="inline-block">
+                <MagneticButton variant="primary" className="px-8 py-3.5 text-sm uppercase tracking-widest font-bold">
+                  ABOUT CARTLONEDU
+                  <HiArrowRight className="h-4 w-4 ml-2" />
+                </MagneticButton>
+              </Link>
             </div>
           </motion.div>
         </div>

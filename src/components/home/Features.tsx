@@ -40,7 +40,7 @@ function FeatureCard({
       }}
       onMouseLeave={() => { x.set(0); y.set(0); }}
       style={{ rotateX, rotateY, transformPerspective: 900 }}
-      className="group relative overflow-hidden rounded-2xl border border-primary/20 bg-surface-elevated/50 p-6 sm:p-8 backdrop-blur-md transition-colors hover:border-primary/40"
+      className="group relative h-full w-full overflow-hidden rounded-2xl border border-primary/20 bg-surface-elevated/50 p-6 sm:p-8 backdrop-blur-md transition-colors hover:border-primary/40"
     >
       <div className="absolute inset-0 bg-linear-to-b from-primary/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
       
@@ -75,10 +75,19 @@ export function Features() {
           title="Everything You Need to Trade Like a Pro"
           subtitle="A complete ecosystem of education, analysis, and community — designed to accelerate your forex journey from beginner to institutional-level trader."
         />
+      </div>
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((feature, i) => (
-            <FeatureCard key={feature.title} feature={feature} index={i} />
+      <div className="mt-16 relative w-full overflow-hidden py-4">
+        {/* Edge Gradients */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 sm:w-32 bg-linear-to-r from-background to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 sm:w-32 bg-linear-to-l from-background to-transparent" />
+        
+        {/* Auto Carousel Track */}
+        <div className="flex w-max animate-marquee items-stretch hover:[animation-play-state:paused] [animation-duration:40s]">
+          {[...FEATURES, ...FEATURES].map((feature, i) => (
+            <div key={`${feature.title}-${i}`} className="mr-6 w-70 shrink-0 sm:w-95">
+              <FeatureCard feature={feature} index={i} />
+            </div>
           ))}
         </div>
       </div>

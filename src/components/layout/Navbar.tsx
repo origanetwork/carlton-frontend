@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
@@ -9,6 +10,7 @@ import { useLeadModal } from "@/context/LeadModalContext";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false); // Mock state for logged in status
   const { openLeadModal } = useLeadModal();
 
   return (
@@ -20,7 +22,7 @@ export function Navbar() {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as const }}
           className="mx-auto flex h-22 max-w-5xl items-center justify-between rounded-full border border-primary/25 bg-black/55 px-4 shadow-[0_8px_40px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:h-24 sm:px-6 lg:max-w-6xl lg:px-8"
         >
-          <a href="#" className="flex shrink-0 items-center">
+          <Link href="/" className="flex shrink-0 items-center">
             <div className="relative h-10 w-28 sm:w-32 bg-white rounded-xl p-2 shadow-sm">
               <Image
                 src="/assets/logo.png"
@@ -30,22 +32,27 @@ export function Navbar() {
                 priority
               />
             </div>
-          </a>
+          </Link>
 
           <div className="hidden items-center gap-2 md:flex">
             {NAV_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className="rounded-lg px-5 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-primary/15 hover:text-accent"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
 
           <div className="flex items-center gap-3">
-
+            <Link
+              href="/login"
+              className="flex items-center justify-center rounded-full border border-primary/30 px-5 py-2.5 text-sm font-semibold text-foreground transition-all hover:border-accent hover:text-accent hover:shadow-[0_0_15px_rgba(60,184,196,0.2)]"
+            >
+              {isLoggedIn ? "Dashboard" : "Sign In"}
+            </Link>
             <button
               onClick={openLeadModal}
               className="hidden rounded-full bg-linear-to-r from-primary-light to-primary-bright px-7 py-3 text-sm font-semibold text-black transition-shadow hover:shadow-[0_0_24px_rgba(60,184,196,0.4)] sm:block cursor-pointer"
@@ -81,17 +88,20 @@ export function Navbar() {
               <HiX className="h-6 w-6" />
             </button>
             {NAV_LINKS.map((link, i) => (
-              <motion.a
+              <motion.div
                 key={link.href}
-                href={link.href}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.06 }}
-                onClick={() => setOpen(false)}
-                className="text-2xl font-semibold text-foreground"
               >
-                {link.label}
-              </motion.a>
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="text-2xl font-semibold text-foreground block"
+                >
+                  {link.label}
+                </Link>
+              </motion.div>
             ))}
             <button
               onClick={() => {
