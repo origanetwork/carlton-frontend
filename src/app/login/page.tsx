@@ -18,7 +18,7 @@ export default function LoginPage() {
     setIsLoading(true);
     // Simulate loading for better UX before redirecting
     setTimeout(() => {
-      router.push("/");
+      router.push("/dashboard");
     }, 900);
   };
   return (
