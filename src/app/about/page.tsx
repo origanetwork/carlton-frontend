@@ -5,6 +5,18 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { motion } from "framer-motion";
 import { HiOutlineLightBulb, HiOutlineShieldCheck, HiOutlineGlobeAlt, HiOutlineUserGroup } from "react-icons/hi";
+import Image from "next/image";
+
+const ABOUT_IMAGES = [
+  "/assets/about/1.webp",
+  "/assets/about/2.webp",
+  "/assets/about/3.webp",
+  "/assets/about/4.webp",
+  "/assets/about/5.webp",
+  "/assets/about/6.webp",
+  "/assets/about/7.webp",
+  "/assets/about/8.webp",
+];
 
 export default function AboutPage() {
   return (
@@ -80,6 +92,41 @@ export default function AboutPage() {
           </div>
         </section>
 
+               {/* Gallery Section */}
+        <section className="py-24 relative overflow-hidden bg-surface-elevated/30 border-t border-primary/10">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                Life at Carlton
+              </h2>
+              <p className="text-muted max-w-2xl mx-auto">
+                A glimpse into our trading floors, community events, and the environment where traders are made.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+              {ABOUT_IMAGES.map((src, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: idx * 0.1 }}
+                  className="relative aspect-square rounded-2xl overflow-hidden group cursor-pointer"
+                >
+                  <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10" />
+                  <Image
+                    src={src}
+                    alt={`Carlton Trading Gallery ${idx + 1}`}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Core Values */}
         <section className="py-24 relative overflow-hidden">
           <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
@@ -128,6 +175,7 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
       </main>
       <Footer />
     </HomeShell>

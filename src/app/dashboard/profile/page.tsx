@@ -6,7 +6,7 @@ import { HiUser, HiMail, HiPhone, HiShieldCheck, HiCheck, HiLockClosed } from "r
 
 export default function DashboardProfile() {
   const [isEditing, setIsEditing] = useState(false);
-  const [passwords, setPasswords] = useState({ newPassword: "", confirmPassword: "" });
+  const [passwords, setPasswords] = useState({ currentPassword: "", newPassword: "", confirmPassword: "" });
   const [user, setUser] = useState({
     name: "John Doe",
     email: "john.doe@example.com",
@@ -18,7 +18,7 @@ export default function DashboardProfile() {
   const handleSave = () => {
     setIsEditing(false);
     // Add real API update logic here in the future
-    setPasswords({ newPassword: "", confirmPassword: "" });
+    setPasswords({ currentPassword: "", newPassword: "", confirmPassword: "" });
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -121,6 +121,21 @@ export default function DashboardProfile() {
 
             {isEditing && (
               <>
+                <div className="rounded-xl border border-primary/10 bg-background/50 p-5 sm:col-span-2">
+                  <div className="flex items-center gap-3 text-muted/80 mb-2">
+                    <HiLockClosed className="h-5 w-5" />
+                    <span className="text-sm font-medium uppercase tracking-wider">Current Password</span>
+                  </div>
+                  <input
+                    type="password"
+                    name="currentPassword"
+                    value={passwords.currentPassword}
+                    onChange={handlePasswordChange}
+                    placeholder="Enter current password to verify changes"
+                    className="w-full mt-1 bg-background border border-primary/30 rounded-lg px-3 py-2 text-foreground font-semibold focus:outline-none focus:border-primary-bright focus:ring-1 focus:ring-primary-bright transition-all"
+                  />
+                </div>
+
                 <div className="rounded-xl border border-primary/10 bg-background/50 p-5">
                   <div className="flex items-center gap-3 text-muted/80 mb-2">
                     <HiLockClosed className="h-5 w-5" />
