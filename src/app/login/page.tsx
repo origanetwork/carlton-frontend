@@ -7,20 +7,44 @@ import Link from "next/link";
 import { HiArrowRight, HiEye, HiEyeOff, HiArrowLeft } from "react-icons/hi";
 import { useLeadModal } from "@/context/LeadModalContext";
 
+import { useLogin } from "@/services/authService";
+
+type ViewState = 'login' | 'requestOtp' | 'verifyOtp';
+
 export default function LoginPage() {
-  const router = useRouter();
+  const [view, setView] = useState<ViewState>('login');
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
+  const [identifierForOtp, setIdentifierForOtp] = useState("");
+  const [otp, setOtp] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
   const { openLeadModal } = useLeadModal();
+  
+  const { mutate: login, isPending: isLoggingIn } = useLogin(() => {
+    // setIdentifierForOtp(identifier.startsWith('PST') ? '' : identifier);
+    // setView('requestOtp');
+  });
+  
+  // const { mutate: requestOtp, isPending: isRequestingOtp } = useRequestOtp(() => setView('verifyOtp'));
+  // const { mutate: verifyOtp, isPending: isVerifyingOtp } = useVerifyOtp();
+  const isRequestingOtp = false;
+  const isVerifyingOtp = false;
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true);
-    // Simulate loading for better UX before redirecting
-    setTimeout(() => {
-      router.push("/dashboard");
-    }, 900);
+    login({ identifier, password });
   };
+
+  const handleRequestOtp = (e: React.FormEvent) => {
+    e.preventDefault();
+    // requestOtp(identifierForOtp);
+  };
+
+  const handleVerifyOtp = (e: React.FormEvent) => {
+    e.preventDefault();
+    // verifyOtp({ identifier: identifierForOtp, otp });
+  };
+
   return (
     <div className="flex min-h-screen lg:h-screen lg:overflow-hidden bg-background">
       {/* Left side - Illustration */}
@@ -74,88 +98,169 @@ export default function LoginPage() {
           </Link>
 
           <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
-            Sign In
+            {view === 'login' && "Sign In"}
+            {view === 'requestOtp' && "Verify Account"}
+            {view === 'verifyOtp' && "Enter OTP"}
           </h1>
           <p className="mt-2 text-sm text-muted">
-            Enter your User ID or Email ID to continue.
+            {view === 'login' && "Enter your User ID or Email ID to continue."}
+            {view === 'requestOtp' && "Enter your email or mobile number to receive a verification code."}
+            {view === 'verifyOtp' && "Enter the 6-digit code we sent you."}
           </p>
 
-          <form className="mt-10 space-y-6 w-full text-left" onSubmit={handleLogin}>
-            <div>
-              <label htmlFor="identifier" className="block text-sm font-medium text-foreground">
-                User ID or Email ID
-              </label>
-              <div className="mt-2 relative">
-                <input
-                  id="identifier"
-                  name="identifier"
-                  type="text"
-                  autoComplete="username"
-                  required
-                  className="block w-full rounded-xl border border-primary/30 bg-surface/50 px-4 py-3.5 text-foreground placeholder:text-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
-                  placeholder="Enter your User ID or Email"
-                />
-              </div>
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between">
-                <label htmlFor="password" className="block text-sm font-medium text-foreground">
-                  Password
+          {view === 'login' && (
+            <form className="mt-10 space-y-6 w-full text-left" onSubmit={handleLogin}>
+              <div>
+                <label htmlFor="identifier" className="block text-sm font-medium text-foreground">
+                  User ID or Email ID
                 </label>
-                <div className="text-sm">
-                  <a href="#" className="font-medium text-accent hover:text-accent-light transition-colors">
-                    Forgot password?
-                  </a>
+                <div className="mt-2 relative">
+                  <input
+                    id="identifier"
+                    name="identifier"
+                    type="text"
+                    value={identifier}
+                    onChange={(e) => setIdentifier(e.target.value)}
+                    autoComplete="username"
+                    required
+                    className="block w-full rounded-xl border border-primary/30 bg-surface/50 px-4 py-3.5 text-foreground placeholder:text-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
+                    placeholder="Enter your User ID or Email"
+                  />
                 </div>
               </div>
-              <div className="mt-2 relative">
-                <input
-                  id="password"
-                  name="password"
-                  type={showPassword ? "text" : "password"}
-                  autoComplete="current-password"
-                  required
-                  className="block w-full rounded-xl border border-primary/30 bg-surface/50 px-4 py-3.5 pr-12 text-foreground placeholder:text-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
-                  placeholder="••••••••"
-                />
+
+              <div>
+                <div className="flex items-center justify-between">
+                  <label htmlFor="password" className="block text-sm font-medium text-foreground">
+                    Password
+                  </label>
+                  <div className="text-sm">
+                    <a href="#" className="font-medium text-accent hover:text-accent-light transition-colors">
+                      Forgot password?
+                    </a>
+                  </div>
+                </div>
+                <div className="mt-2 relative">
+                  <input
+                    id="password"
+                    name="password"
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    autoComplete="current-password"
+                    required
+                    className="block w-full rounded-xl border border-primary/30 bg-surface/50 px-4 py-3.5 pr-12 text-foreground placeholder:text-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
+                    placeholder="••••••••"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute inset-y-0 right-0 flex items-center pr-4 text-muted hover:text-foreground transition-colors"
+                  >
+                    {showPassword ? (
+                      <HiEyeOff className="h-5 w-5" />
+                    ) : (
+                      <HiEye className="h-5 w-5" />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              <div className="pt-2">
                 <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 flex items-center pr-4 text-muted hover:text-foreground transition-colors"
+                  type="submit"
+                  disabled={isLoggingIn}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-primary-light to-primary-bright px-8 py-4 text-sm font-bold text-black shadow-[0_0_20px_rgba(60,184,196,0.3)] transition-all hover:shadow-[0_0_25px_rgba(60,184,196,0.5)] hover:scale-[1.02] active:scale-[0.98] disabled:opacity-75 disabled:pointer-events-none"
                 >
-                  {showPassword ? (
-                    <HiEyeOff className="h-5 w-5" />
+                  {isLoggingIn ? (
+                    <span className="flex items-center gap-2">
+                      <svg className="animate-spin -ml-1 mr-2 h-5 w-5 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      </svg>
+                      Signing In...
+                    </span>
                   ) : (
-                    <HiEye className="h-5 w-5" />
+                    <>
+                      Sign In
+                      <HiArrowRight className="h-5 w-5" />
+                    </>
                   )}
                 </button>
               </div>
-            </div>
+            </form>
+          )}
 
-            <div className="pt-2">
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-primary-light to-primary-bright px-8 py-4 text-sm font-bold text-black shadow-[0_0_20px_rgba(60,184,196,0.3)] transition-all hover:shadow-[0_0_25px_rgba(60,184,196,0.5)] hover:scale-[1.02] active:scale-[0.98] disabled:opacity-75 disabled:pointer-events-none"
-              >
-                {isLoading ? (
-                  <span className="flex items-center gap-2">
-                    <svg className="animate-spin -ml-1 mr-2 h-5 w-5 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    Signing In...
-                  </span>
-                ) : (
-                  <>
-                    Sign In
-                    <HiArrowRight className="h-5 w-5" />
-                  </>
-                )}
+          {view === 'requestOtp' && (
+            <form className="mt-10 space-y-6 w-full text-left" onSubmit={handleRequestOtp}>
+              <div>
+                <label htmlFor="identifierForOtp" className="block text-sm font-medium text-foreground">
+                  Email Address or Mobile Number
+                </label>
+                <div className="mt-2 relative">
+                  <input
+                    id="identifierForOtp"
+                    name="identifierForOtp"
+                    type="text"
+                    value={identifierForOtp}
+                    onChange={(e) => setIdentifierForOtp(e.target.value)}
+                    required
+                    className="block w-full rounded-xl border border-primary/30 bg-surface/50 px-4 py-3.5 text-foreground placeholder:text-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
+                    placeholder="Enter email or mobile number"
+                  />
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  disabled={isRequestingOtp}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-primary-light to-primary-bright px-8 py-4 text-sm font-bold text-black shadow-[0_0_20px_rgba(60,184,196,0.3)] transition-all hover:shadow-[0_0_25px_rgba(60,184,196,0.5)] hover:scale-[1.02] active:scale-[0.98] disabled:opacity-75 disabled:pointer-events-none"
+                >
+                  {isRequestingOtp ? "Sending..." : "Send Verification Code"}
+                </button>
+              </div>
+              <button type="button" onClick={() => setView('login')} className="w-full text-center text-sm text-muted hover:text-foreground mt-4">
+                Back to Login
               </button>
-            </div>
-          </form>
+            </form>
+          )}
+
+          {view === 'verifyOtp' && (
+            <form className="mt-10 space-y-6 w-full text-left" onSubmit={handleVerifyOtp}>
+              <div>
+                <label htmlFor="otp" className="block text-sm font-medium text-foreground">
+                  6-Digit OTP
+                </label>
+                <div className="mt-2 relative">
+                  <input
+                    id="otp"
+                    name="otp"
+                    type="text"
+                    maxLength={6}
+                    value={otp}
+                    onChange={(e) => setOtp(e.target.value)}
+                    required
+                    className="block w-full rounded-xl border border-primary/30 bg-surface/50 px-4 py-3.5 text-foreground placeholder:text-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors text-center tracking-[0.5em] text-lg font-bold"
+                    placeholder="••••••"
+                  />
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  disabled={isVerifyingOtp}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-primary-light to-primary-bright px-8 py-4 text-sm font-bold text-black shadow-[0_0_20px_rgba(60,184,196,0.3)] transition-all hover:shadow-[0_0_25px_rgba(60,184,196,0.5)] hover:scale-[1.02] active:scale-[0.98] disabled:opacity-75 disabled:pointer-events-none"
+                >
+                  {isVerifyingOtp ? "Verifying..." : "Verify & Login"}
+                </button>
+              </div>
+              <button type="button" onClick={() => setView('requestOtp')} className="w-full text-center text-sm text-muted hover:text-foreground mt-4">
+                Did not receive? Resend
+              </button>
+            </form>
+          )}
 
           <p className="mt-10 text-center text-sm text-muted">
             Not a member yet?{" "}
