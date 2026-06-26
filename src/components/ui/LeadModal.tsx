@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
 import { HiX, HiCheckCircle } from "react-icons/hi";
+import { createLead } from "@/services/leadService";
 
 interface LeadModalProps {
   isOpen: boolean;
@@ -17,18 +18,21 @@ export function LeadModal({ isOpen, onClose }: LeadModalProps) {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    // Simulate API call
-    setTimeout(() => {
-      setIsLoading(false);
+    
+    try {
+      await createLead({ fullname, phone, email });
       setIsSubmitted(true);
-      // Reset form fields
       setFullname("");
       setPhone("");
       setEmail("");
-    }, 1200);
+    } catch (error) {
+      console.error("Error submitting application:", error);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleClose = () => {

@@ -5,72 +5,19 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { motion } from "framer-motion";
 import { HiArrowRight, HiCheck } from "react-icons/hi";
-import { FaBookOpen, FaChartLine, FaCrown } from "react-icons/fa";
+import { FaBookOpen } from "react-icons/fa";
 import Link from "next/link";
-import { MagneticButton } from "@/components/ui/MagneticButton";
-
-const COURSES = [
-  {
-    id: "beginner",
-    title: "Beginner Trader",
-    level: "Beginner",
-    icon: FaBookOpen,
-    description: "Build a rock-solid foundation. Learn market mechanics, basic analysis, and risk management from the ground up.",
-    duration: "4 Weeks",
-    lessons: "12 Modules",
-    color: "text-blue-400",
-    bgLight: "bg-blue-400/10",
-    border: "border-blue-400/20",
-    glow: "shadow-[0_0_30px_rgba(96,165,250,0.15)]",
-    features: [
-      "Introduction to Forex Markets",
-      "Pips, Lots & Leverage",
-      "Basic Technical Analysis",
-      "Risk Management Rules"
-    ]
-  },
-  {
-    id: "intermediate",
-    title: "Pro Price Action",
-    level: "Intermediate",
-    icon: FaChartLine,
-    description: "Elevate your edge. Dive deep into candlestick psychology, supply/demand, and consistent entry strategies.",
-    duration: "6 Weeks",
-    lessons: "18 Modules",
-    color: "text-accent",
-    bgLight: "bg-accent/10",
-    border: "border-accent/20",
-    glow: "shadow-[0_0_30px_rgba(60,184,196,0.15)]",
-    features: [
-      "Advanced Candlestick Patterns",
-      "Supply & Demand Zones",
-      "Building a Trading Plan",
-      "Trade Management & Psychology"
-    ],
-    popular: true
-  },
-  {
-    id: "advanced",
-    title: "Institutional Mastery",
-    level: "Advanced",
-    icon: FaCrown,
-    description: "Trade like the banks. Master Smart Money Concepts, liquidity engineering, and prop firm challenge preparation.",
-    duration: "8 Weeks",
-    lessons: "24 Modules",
-    color: "text-purple-400",
-    bgLight: "bg-purple-400/10",
-    border: "border-purple-400/20",
-    glow: "shadow-[0_0_30px_rgba(192,132,252,0.15)]",
-    features: [
-      "Smart Money Concepts (SMC)",
-      "Liquidity & Order Blocks",
-      "Multi-Timeframe Mastery",
-      "Prop Firm Passing Strategy"
-    ]
-  }
-];
+import { useQuery } from "@tanstack/react-query";
+import { getAllCourses } from "@/services/courseService";
 
 export default function CoursesPage() {
+  const { data, isLoading } = useQuery({
+    queryKey: ['allCourses'],
+    queryFn: getAllCourses
+  });
+
+  const courses = data?.all_courses || [];
+
   return (
     <HomeShell>
       <Navbar />
@@ -113,36 +60,55 @@ export default function CoursesPage() {
         {/* Course Cards Grid */}
         <section className="relative max-w-7xl mx-auto px-6 lg:px-8 z-10 w-full mt-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 xl:gap-10">
-            {COURSES.map((course, idx) => (
+            {isLoading ? (
+               <div className="col-span-1 lg:col-span-3 text-center text-foreground font-medium py-16">
+                 Loading available courses...
+               </div>
+            ) : courses.map((course: any, idx: number) => {
+              const bgLight = "bg-accent/10";
+              const border = "border-accent/20";
+              const color = "text-accent";
+              const glow = "shadow-[0_0_30px_rgba(60,184,196,0.15)]";
+              const isEnrolled = course.is_enrolled;
+              
+              return (
               <motion.div
                 key={course.id}
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: idx * 0.15 }}
-                className={`group relative flex flex-col rounded-3xl bg-surface-elevated/40 border border-primary/10 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:${course.glow} ${course.popular ? 'lg:-translate-y-4' : ''}`}
+                className={`group relative flex flex-col rounded-3xl bg-surface-elevated/40 border border-primary/10 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:${glow}`}
               >
-                {/* Popular Badge */}
-                {course.popular && (
+                {/* Enrolled Badge */}
+                {isEnrolled && (
                   <div className="absolute -top-4 left-0 right-0 flex justify-center z-20">
                     <div className="bg-gradient-brand text-white text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-lg shadow-primary/30">
-                      Most Popular
+                      Already Enrolled
                     </div>
                   </div>
                 )}
 
                 {/* Card Header Background */}
-                <div className={`absolute top-0 left-0 right-0 h-48 rounded-t-3xl bg-linear-to-b from-${course.bgLight ? course.bgLight.split('/')[0] : 'transparent'}/10 to-transparent opacity-50 pointer-events-none`} />
+                <div className={`absolute top-0 left-0 right-0 h-48 rounded-t-3xl bg-linear-to-b from-accent/10 to-transparent opacity-50 pointer-events-none`} />
 
                 <div className="p-8 lg:p-10 flex flex-col h-full relative z-10">
                   <div className="flex justify-between items-start mb-6">
-                    <div className={`h-14 w-14 rounded-2xl ${course.bgLight} border ${course.border} flex items-center justify-center`}>
-                      <course.icon className={`h-7 w-7 ${course.color}`} />
+                    <div className={`h-14 w-14 rounded-2xl ${bgLight} border ${border} flex items-center justify-center`}>
+                      <FaBookOpen className={`h-7 w-7 ${color}`} />
                     </div>
-                    <div className="flex flex-col items-end">
-                      <span className="text-xs font-bold text-muted uppercase tracking-wider mb-1">Duration</span>
-                      <span className="text-sm font-medium text-foreground bg-surface/50 px-3 py-1 rounded-full border border-primary/10">
-                        {course.duration}
-                      </span>
+                    <div className="flex gap-4 items-end">
+                      <div className="flex flex-col items-end">
+                        <span className="text-xs font-bold text-muted uppercase tracking-wider mb-1">Duration</span>
+                        <span className="text-sm font-medium text-foreground bg-surface/50 px-3 py-1 rounded-full border border-primary/10">
+                          {course.duration || 'Flexible'}
+                        </span>
+                      </div>
+                      <div className="flex flex-col items-end">
+                        <span className="text-xs font-bold text-muted uppercase tracking-wider mb-1">Language</span>
+                        <span className="text-sm font-medium text-foreground bg-surface/50 px-3 py-1 rounded-full border border-primary/10">
+                          {course.language || 'English'}
+                        </span>
+                      </div>
                     </div>
                   </div>
 
@@ -152,20 +118,12 @@ export default function CoursesPage() {
                   </p>
 
                   <div className="mt-auto">
-                    <div className="space-y-4 mb-8">
-                      {course.features.map((feature, fIdx) => (
-                        <div key={fIdx} className="flex items-start gap-3">
-                          <HiCheck className={`h-5 w-5 shrink-0 ${course.color} mt-0.5`} />
-                          <span className="text-sm text-foreground/80">{feature}</span>
-                        </div>
-                      ))}
-                    </div>
 
-                    <Link href={`/courses/${course.id}`} className="block w-full">
+                    <Link href={isEnrolled ? `/dashboard` : `/courses/${course.id}`} className="block w-full">
                       <button className="w-full relative group/btn overflow-hidden rounded-xl border border-primary/20 bg-surface/50 px-6 py-4 transition-all duration-300 hover:border-accent hover:shadow-[0_0_20px_rgba(60,184,196,0.15)]">
                         <div className="absolute inset-0 bg-primary/5 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300 ease-out" />
                         <span className="relative z-10 flex items-center justify-center font-semibold text-foreground group-hover/btn:text-accent transition-colors">
-                          View Course Details
+                          {isEnrolled ? "Go to Dashboard" : "View Course Details"}
                           <HiArrowRight className="ml-2 h-5 w-5 transition-transform group-hover/btn:translate-x-1" />
                         </span>
                       </button>
@@ -173,7 +131,7 @@ export default function CoursesPage() {
                   </div>
                 </div>
               </motion.div>
-            ))}
+            )})}
           </div>
         </section>
       </main>
