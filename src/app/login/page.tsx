@@ -1,4 +1,5 @@
 "use client";
+import { useEffect } from "react";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -19,11 +20,21 @@ export default function LoginPage() {
   const [otp, setOtp] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const { openLeadModal } = useLeadModal();
+  const router = useRouter();
   
   const { mutate: login, isPending: isLoggingIn } = useLogin(() => {
+    // on unverified callback (unused currently)
+  });
+
+  // Redirect if already authenticated
+  useEffect(() => {
+    if (typeof window !== 'undefined' && localStorage.getItem('token')) {
+      router.push('/dashboard');
+    }
+  }, [router]);
     // setIdentifierForOtp(identifier.startsWith('PST') ? '' : identifier);
     // setView('requestOtp');
-  });
+  
   
   // const { mutate: requestOtp, isPending: isRequestingOtp } = useRequestOtp(() => setView('verifyOtp'));
   // const { mutate: verifyOtp, isPending: isVerifyingOtp } = useVerifyOtp();

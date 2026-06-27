@@ -35,7 +35,15 @@ export const authApi = {
   updateProfile: async (profileData: any) => {
     const { data } = await api.post('/user/profile', profileData);
     return data;
+  },
+  changePassword: async (payload: { email: string; new_password: string }) => {
+    const { data } = await api.post('/user/change-password', payload);
+    return data;
   }
+};
+
+export const getUserProfile = async () => {
+  return await api.get('/user/profile');
 };
 
 export const useLogin = (onUnverified?: () => void) => {
@@ -115,6 +123,19 @@ export const useUpdateProfile = () => {
     },
     onError: (error: any) => {
       toast.error(error.response?.data?.message || 'Error updating profile');
+    }
+  });
+};
+
+export const useChangePassword = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: authApi.changePassword,
+    onSuccess: (data: any) => {
+      toast.success(data.message || 'Password changed successfully');
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.message || 'Error changing password');
     }
   });
 };
