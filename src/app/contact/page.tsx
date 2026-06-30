@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { motion } from "framer-motion";
 import { FaPhoneAlt, FaMapMarkerAlt, FaEnvelope, FaInstagram, FaFacebookF, FaTwitter, FaLinkedinIn, FaYoutube } from "react-icons/fa";
 import { useState } from "react";
+import { submitContactLead } from "@/services/contactService";
 
 const SOCIAL_LINKS = [
   { icon: FaInstagram, href: "https://www.instagram.com/carlton_edu_kochi/", label: "Instagram" },
@@ -22,13 +23,29 @@ export default function ContactPage() {
     phone: "",
     message: ""
   });
+  const [loading, setLoading] = useState(false);
+  const [statusMessage, setStatusMessage] = useState({ text: "", type: "" });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Logic to handle form submission
-    console.log("Form Submitted", formData);
-    // Reset form after submission
-    setFormData({ name: "", email: "", phone: "", message: "" });
+    setLoading(true);
+    setStatusMessage({ text: "", type: "" });
+    
+    try {
+      await submitContactLead({
+        fullName: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        message: formData.message,
+      });
+      setStatusMessage({ text: "Message sent successfully! We'll get back to you soon.", type: "success" });
+      setFormData({ name: "", email: "", phone: "", message: "" });
+    } catch (error) {
+      console.error("Form Submission Error", error);
+      setStatusMessage({ text: "Failed to send message. Please try again later.", type: "error" });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -193,11 +210,18 @@ export default function ContactPage() {
                       />
                     </div>
 
+                    {statusMessage.text && (
+                      <div className={`p-4 rounded-xl text-sm font-medium ${statusMessage.type === 'success' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200'}`}>
+                        {statusMessage.text}
+                      </div>
+                    )}
+
                     <button
                       type="submit"
-                      className="w-full rounded-xl bg-gradient-brand px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all hover:shadow-xl hover:shadow-primary/40 hover:-translate-y-0.5"
+                      disabled={loading}
+                      className="w-full rounded-xl bg-gradient-brand px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all hover:shadow-xl hover:shadow-primary/40 hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0"
                     >
-                      Send Message
+                      {loading ? "Sending..." : "Send Message"}
                     </button>
                   </form>
                 </div>

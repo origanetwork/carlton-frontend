@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
 import { NAV_LINKS } from "@/lib/constants";
@@ -10,8 +12,14 @@ import { useLeadModal } from "@/context/LeadModalContext";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false); // Mock state for logged in status
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const router = useRouter();
   const { openLeadModal } = useLeadModal();
+
+  // Sync auth status on mount
+  useEffect(() => {
+    setIsLoggedIn(!!localStorage.getItem('token'));
+  }, []);
 
   return (
     <>
@@ -48,7 +56,7 @@ export function Navbar() {
 
           <div className="flex items-center gap-3">
             <Link
-              href="/login"
+              href={isLoggedIn ? "/dashboard" : "/login"}
               className="flex items-center justify-center rounded-full border border-primary/30 px-5 py-2.5 text-sm font-semibold text-foreground transition-all hover:border-accent hover:text-accent hover:shadow-[0_0_15px_rgba(60,184,196,0.2)]"
             >
               {isLoggedIn ? "Dashboard" : "Sign In"}

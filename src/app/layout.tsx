@@ -25,6 +25,8 @@ export const metadata: Metadata = {
   },
 };
 
+import Providers from "./providers";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -33,9 +35,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${poppins.variable} h-full`}>
       <body className="min-h-full flex flex-col bg-background text-foreground antialiased">
-        <LeadModalProvider>
-          {children}
-        </LeadModalProvider>
+        <Providers>
+          <LeadModalProvider>
+            {children}
+          </LeadModalProvider>
+        </Providers>
       </body>
     </html>
   );
