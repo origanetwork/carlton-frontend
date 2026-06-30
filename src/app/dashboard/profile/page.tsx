@@ -1,23 +1,53 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { getUserProfile } from "../../../services/authService";
 import { motion } from "framer-motion";
+import { HiEye, HiEyeOff } from "react-icons/hi";
 import { HiUser, HiMail, HiPhone, HiShieldCheck, HiCheck, HiLockClosed } from "react-icons/hi";
+import { useChangePassword } from "../../../services/authService";
 
 export default function DashboardProfile() {
   const [isEditing, setIsEditing] = useState(false);
   const [passwords, setPasswords] = useState({ currentPassword: "", newPassword: "", confirmPassword: "" });
-  const [user, setUser] = useState({
-    name: "John Doe",
-    email: "john.doe@example.com",
-    phone: "+1 (555) 123-4567",
-    memberSince: "June 2026",
-    status: "Pro Member",
-  });
+  const [showPassword, setShowPassword] = useState(false);
+  const changePasswordMutation = useChangePassword();
+  const [user, setUser] = useState({ name: "", email: "", phone: "", memberSince: "", status: "" });
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const { data } = await getUserProfile();
+        const profile = data?.data;
+        setUser({
+          name: `${profile.first_name} ${profile.last_name}`,
+          email: profile.email,
+          phone: profile.mobile_number,
+          memberSince: new Date(profile.created_at).toLocaleString('default', { month: 'long', year: 'numeric' }),
+          status: profile.is_verified ? 'Verified Member' : 'Member',
+        });
+      } catch (err: any) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchProfile();
+  }, []);
+
 
   const handleSave = () => {
+    if (passwords.newPassword && passwords.confirmPassword && passwords.newPassword === passwords.confirmPassword) {
+      // call change password API
+      changePasswordMutation.mutate({
+        email: user.email,
+        new_password: passwords.newPassword,
+      });
+    }
+    // Reset editing and password fields
     setIsEditing(false);
-    // Add real API update logic here in the future
     setPasswords({ currentPassword: "", newPassword: "", confirmPassword: "" });
   };
 
@@ -126,14 +156,19 @@ export default function DashboardProfile() {
                     <HiLockClosed className="h-5 w-5" />
                     <span className="text-sm font-medium uppercase tracking-wider">Current Password</span>
                   </div>
-                  <input
-                    type="password"
-                    name="currentPassword"
-                    value={passwords.currentPassword}
-                    onChange={handlePasswordChange}
-                    placeholder="Enter current password to verify changes"
-                    className="w-full mt-1 bg-background border border-primary/30 rounded-lg px-3 py-2 text-foreground font-semibold focus:outline-none focus:border-primary-bright focus:ring-1 focus:ring-primary-bright transition-all"
-                  />
+                    <div className="relative">
+                      <input
+                        type={showPassword ? "text" : "password"}
+                        name="currentPassword"
+                        value={passwords.currentPassword}
+                        onChange={handlePasswordChange}
+                        placeholder="Enter current password to verify changes"
+                        className="w-full mt-1 bg-background border border-primary/30 rounded-lg px-3 py-2 pr-10 text-foreground font-semibold focus:outline-none focus:border-primary-bright focus:ring-1 focus:ring-primary-bright transition-all"
+                      />
+                      <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-2 top-1/2 -translate-y-1/2 text-foreground/60">
+                        {showPassword ? <HiEyeOff size={20} /> : <HiEye size={20} />}
+                      </button>
+                    </div>
                 </div>
 
                 <div className="rounded-xl border border-primary/10 bg-background/50 p-5">
@@ -141,14 +176,19 @@ export default function DashboardProfile() {
                     <HiLockClosed className="h-5 w-5" />
                     <span className="text-sm font-medium uppercase tracking-wider">New Password</span>
                   </div>
-                  <input
-                    type="password"
-                    name="newPassword"
-                    value={passwords.newPassword}
-                    onChange={handlePasswordChange}
-                    placeholder="Enter new password"
-                    className="w-full mt-1 bg-background border border-primary/30 rounded-lg px-3 py-2 text-foreground font-semibold focus:outline-none focus:border-primary-bright focus:ring-1 focus:ring-primary-bright transition-all"
-                  />
+                    <div className="relative">
+                      <input
+                        type={showPassword ? "text" : "password"}
+                        name="newPassword"
+                        value={passwords.newPassword}
+                        onChange={handlePasswordChange}
+                        placeholder="Enter new password"
+                        className="w-full mt-1 bg-background border border-primary/30 rounded-lg px-3 py-2 pr-10 text-foreground font-semibold focus:outline-none focus:border-primary-bright focus:ring-1 focus:ring-primary-bright transition-all"
+                      />
+                      <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-2 top-1/2 -translate-y-1/2 text-foreground/60">
+                        {showPassword ? <HiEyeOff size={20} /> : <HiEye size={20} />}
+                      </button>
+                    </div>
                 </div>
 
                 <div className="rounded-xl border border-primary/10 bg-background/50 p-5">
@@ -156,14 +196,19 @@ export default function DashboardProfile() {
                     <HiLockClosed className="h-5 w-5" />
                     <span className="text-sm font-medium uppercase tracking-wider">Confirm Password</span>
                   </div>
-                  <input
-                    type="password"
-                    name="confirmPassword"
-                    value={passwords.confirmPassword}
-                    onChange={handlePasswordChange}
-                    placeholder="Confirm new password"
-                    className="w-full mt-1 bg-background border border-primary/30 rounded-lg px-3 py-2 text-foreground font-semibold focus:outline-none focus:border-primary-bright focus:ring-1 focus:ring-primary-bright transition-all"
-                  />
+                    <div className="relative">
+                      <input
+                        type={showPassword ? "text" : "password"}
+                        name="confirmPassword"
+                        value={passwords.confirmPassword}
+                        onChange={handlePasswordChange}
+                        placeholder="Confirm new password"
+                        className="w-full mt-1 bg-background border border-primary/30 rounded-lg px-3 py-2 pr-10 text-foreground font-semibold focus:outline-none focus:border-primary-bright focus:ring-1 focus:ring-primary-bright transition-all"
+                      />
+                      <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-2 top-1/2 -translate-y-1/2 text-foreground/60">
+                        {showPassword ? <HiEyeOff size={20} /> : <HiEye size={20} />}
+                      </button>
+                    </div>
                 </div>
               </>
             )}

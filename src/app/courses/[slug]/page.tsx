@@ -93,8 +93,8 @@ export default function CourseDetailPage() {
       <HomeShell>
         <Navbar />
         <main className="pt-32 pb-24 min-h-[60vh] flex flex-col items-center justify-center text-center">
-          <h1 className="text-4xl font-bold mb-4">Course Not Found</h1>
-          <p className="text-muted mb-8">The program you are looking for does not exist.</p>
+          <h1 className="text-4xl font-bold mb-4">This course is not enrolled</h1>
+          <p className="text-muted mb-8">You need to be enrolled in this program to view its details.</p>
           <Link href="/courses">
             <MagneticButton variant="secondary" className="px-6 py-3">
               <HiArrowLeft className="mr-2" /> Back to Courses
